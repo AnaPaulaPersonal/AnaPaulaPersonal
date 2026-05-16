@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ana Paula Personal Trainer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dark: #8B6914;
+  --black: #0A0A0A;
+  --dark: #111111;
+  --dark2: #1A1A1A;
+  --dark3: #222222;
+  --white: #F5F0E8;
+  --gray: #888880;
+  --green: #25D366;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Raleway',sans-serif;overflow-x:hidden;}
+
+/* SCROLL BAR */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--gold-dark);border-radius:2px;}
+
+/* SCROLL PROGRESS */
+.scroll-line{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-light));z-index:300;width:0%;transition:width .1s;}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:200;background:rgba(10,10,10,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.15);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:68px;}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;color:var(--gold);letter-spacing:3px;}
+.logo span{color:var(--white);}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{color:var(--gray);text-decoration:none;font-size:0.78rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;transition:color .3s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.nav-cta{background:var(--gold);color:var(--black);padding:9px 22px;border-radius:2px;font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all .3s;}
+.nav-cta:hover{background:var(--gold-light);}
+.admin-btn{background:none;border:1px solid rgba(201,168,76,0.3);color:var(--gray);padding:9px 16px;border-radius:2px;font-size:0.7rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-family:'Raleway',sans-serif;transition:all .3s;}
+.admin-btn:hover{border-color:var(--gold);color:var(--gold);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+.hamburger span{width:24px;height:2px;background:var(--gold);display:block;transition:all .3s;}
+
+/* MOBILE MENU */
+#mobileMenu{display:none;position:fixed;top:68px;left:0;right:0;background:rgba(10,10,10,0.98);z-index:199;padding:2rem 5%;border-bottom:1px solid rgba(201,168,76,0.15);}
+#mobileMenu ul{list-style:none;display:flex;flex-direction:column;gap:1.5rem;}
+#mobileMenu a{color:var(--gray);text-decoration:none;font-size:0.95rem;letter-spacing:2px;text-transform:uppercase;font-weight:500;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;background:var(--black);position:relative;overflow:hidden;padding:0 5%;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(201,168,76,0.06) 0%,transparent 60%);}
+.hero-letters{position:absolute;right:-2%;top:50%;transform:translateY(-50%);font-family:'Bebas Neue',sans-serif;font-size:28vw;color:rgba(201,168,76,0.03);line-height:1;pointer-events:none;letter-spacing:-5px;}
+.hero-content{max-width:680px;position:relative;z-index:2;padding-top:68px;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(201,168,76,0.4);color:var(--gold);font-size:0.65rem;letter-spacing:4px;text-transform:uppercase;padding:7px 16px;margin-bottom:2rem;border-radius:1px;}
+.hero-tag::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,8vw,7.5rem);line-height:.88;letter-spacing:2px;margin-bottom:1.5rem;}
+.hero h1 .gold{color:var(--gold);}
+.hero h1 .outline{-webkit-text-stroke:1px rgba(201,168,76,0.5);color:transparent;}
+.hero p{font-size:1rem;color:var(--gray);line-height:1.9;max-width:480px;margin-bottom:2.5rem;font-weight:300;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-gold{background:var(--gold);color:var(--black);padding:14px 34px;font-size:0.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:all .3s;display:inline-block;}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);}
+.btn-outline{border:1px solid rgba(201,168,76,0.5);color:var(--gold);padding:14px 34px;font-size:0.8rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:all .3s;display:inline-block;}
+.btn-outline:hover{border-color:var(--gold);background:rgba(201,168,76,0.07);}
+.hero-stats{display:flex;gap:3rem;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.06);}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--gold);display:block;line-height:1;}
+.stat-label{font-size:0.7rem;color:var(--gray);text-transform:uppercase;letter-spacing:2px;margin-top:4px;}
+
+/* SECTIONS */
+section{padding:100px 5%;}
+.section-tag{display:inline-block;color:var(--gold);font-size:0.65rem;letter-spacing:4px;text-transform:uppercase;margin-bottom:.8rem;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4.2rem);letter-spacing:2px;margin-bottom:.8rem;line-height:.95;}
+.section-sub{color:var(--gray);font-size:.95rem;line-height:1.85;max-width:500px;font-weight:300;}
+.gold-bar{width:50px;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-light));margin:1rem 0;}
+.section-header{margin-bottom:4rem;}
+
+/* SOBRE */
+.sobre{background:var(--dark);}
+.sobre-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:6rem;align-items:center;}
+.sobre-img-box{background:var(--dark2);border:1px solid rgba(201,168,76,0.15);border-radius:3px;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.sobre-img-box img{width:100%;height:100%;object-fit:cover;}
+.sobre-img-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,76,0.04),transparent);pointer-events:none;}
+.img-placeholder-inner{text-align:center;padding:2rem;}
+.img-placeholder-inner .icon{font-size:4rem;opacity:.2;display:block;margin-bottom:1rem;}
+.add-photo-btn{background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.35);color:var(--gold);padding:10px 20px;border-radius:2px;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-family:'Raleway',sans-serif;font-weight:700;transition:all .3s;}
+.add-photo-btn:hover{background:rgba(201,168,76,0.2);}
+.corner-tl{position:absolute;top:-1px;left:-1px;width:30px;height:30px;border-top:2px solid var(--gold);border-left:2px solid var(--gold);}
+.corner-br{position:absolute;bottom:-1px;right:-1px;width:30px;height:30px;border-bottom:2px solid var(--gold);border-right:2px solid var(--gold);}
+.certs-list{display:flex;flex-direction:column;gap:10px;margin-top:1.5rem;}
+.cert-item{display:flex;align-items:center;gap:10px;font-size:.87rem;color:var(--gray);}
+.cert-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0;}
+.btn-ghost{background:none;border:1px solid rgba(201,168,76,0.25);color:var(--gray);padding:8px 16px;font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;font-family:'Raleway',sans-serif;border-radius:2px;transition:all .3s;margin-top:.8rem;}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+
+/* PLANOS */
+.planos{background:var(--black);}
+.planos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.plano-card{background:var(--dark2);border:1px solid rgba(201,168,76,0.12);border-radius:3px;padding:2.5rem;position:relative;overflow:hidden;transition:all .4s;}
+.plano-card:hover{border-color:rgba(201,168,76,0.45);transform:translateY(-5px);}
+.plano-card.best{border-color:var(--gold);background:linear-gradient(160deg,#1c1c1c,#141414);}
+.badge{position:absolute;top:0;right:0;background:var(--gold);color:var(--black);font-size:.6rem;font-weight:800;letter-spacing:2px;padding:6px 14px;text-transform:uppercase;}
+.plano-icon{font-size:2.2rem;margin-bottom:1.5rem;display:block;}
+.plano-nome{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:2px;color:var(--gold);margin-bottom:.4rem;}
+.plano-desc{color:var(--gray);font-size:.87rem;line-height:1.75;margin-bottom:1.8rem;font-weight:300;}
+.plano-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:2rem;}
+.plano-list li{font-size:.82rem;color:var(--gray);display:flex;align-items:flex-start;gap:9px;}
+.plano-list li::before{content:'✦';color:var(--gold);font-size:.55rem;margin-top:5px;flex-shrink:0;}
+.plano-cta{display:block;text-align:center;border:1px solid var(--gold);color:var(--gold);padding:12px;font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:all .3s;}
+.plano-cta:hover,.plano-card.best .plano-cta{background:var(--gold);color:var(--black);}
+
+/* APP */
+.app-sec{background:var(--dark);}
+.app-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:center;}
+.app-features{display:flex;flex-direction:column;gap:1.5rem;margin-top:2.5rem;}
+.app-feat{display:flex;gap:1.2rem;align-items:flex-start;}
+.af-ico{width:44px;height:44px;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.af-txt h4{font-size:.9rem;font-weight:700;margin-bottom:4px;}
+.af-txt p{font-size:.82rem;color:var(--gray);font-weight:300;line-height:1.65;}
+.app-cards{display:flex;flex-direction:column;gap:1.2rem;}
+.app-card{background:var(--dark2);border:1px solid rgba(201,168,76,0.18);border-radius:3px;padding:2rem;text-align:center;}
+.app-card-logo{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--gold);letter-spacing:4px;margin-bottom:.4rem;}
+.app-card p{color:var(--gray);font-size:.85rem;line-height:1.75;margin-bottom:1.2rem;}
+.app-link-btn{display:inline-block;background:var(--gold);color:var(--black);padding:10px 24px;font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:all .3s;}
+.app-link-btn:hover{background:var(--gold-light);}
+.store-btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem;}
+.store-btn{display:flex;align-items:center;gap:7px;border:1px solid rgba(201,168,76,0.35);color:var(--gold);padding:9px 18px;border-radius:2px;font-size:.75rem;font-weight:600;text-decoration:none;transition:all .3s;}
+.store-btn:hover{border-color:var(--gold);background:rgba(201,168,76,0.07);}
+
+/* LOJA */
+.loja{background:var(--black);}
+.loja-tabs{display:flex;gap:0;margin-bottom:3rem;border:1px solid rgba(201,168,76,0.2);border-radius:3px;overflow:hidden;width:fit-content;}
+.loja-tab{background:none;border:none;color:var(--gray);padding:12px 28px;font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-family:'Raleway',sans-serif;transition:all .3s;}
+.loja-tab.active{background:var(--gold);color:var(--black);}
+.produtos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.5rem;}
+.produto-card{background:var(--dark2);border:1px solid rgba(201,168,76,0.1);border-radius:3px;overflow:hidden;transition:all .35s;position:relative;}
+.produto-card:hover{border-color:rgba(201,168,76,0.4);transform:translateY(-4px);}
+.produto-img{aspect-ratio:1;background:var(--dark3);display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative;overflow:hidden;}
+.produto-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+.produto-tag{position:absolute;top:10px;left:10px;background:var(--gold);color:var(--black);font-size:.6rem;font-weight:800;letter-spacing:1.5px;padding:4px 10px;text-transform:uppercase;border-radius:1px;}
+.produto-info{padding:1.2rem;}
+.produto-nome{font-size:.95rem;font-weight:700;margin-bottom:.3rem;}
+.produto-desc{font-size:.78rem;color:var(--gray);margin-bottom:.8rem;font-weight:300;line-height:1.6;}
+.produto-preco{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--gold);letter-spacing:1px;margin-bottom:.8rem;}
+.produto-preco span{font-size:.85rem;color:var(--gray);font-family:'Raleway',sans-serif;font-weight:300;}
+.produto-btns{display:flex;gap:.5rem;}
+.btn-wpp{flex:1;background:var(--green);color:#fff;border:none;padding:10px;font-size:.7rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;border-radius:2px;font-family:'Raleway',sans-serif;transition:all .3s;text-decoration:none;text-align:center;}
+.btn-wpp:hover{background:#1ebe5a;}
+.btn-pix{flex:1;background:none;border:1px solid rgba(201,168,76,0.4);color:var(--gold);padding:10px;font-size:.7rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;border-radius:2px;font-family:'Raleway',sans-serif;transition:all .3s;}
+.btn-pix:hover{background:var(--gold);color:var(--black);}
+.empty-loja{text-align:center;padding:4rem;color:var(--gray);grid-column:1/-1;}
+.empty-loja p{font-size:.9rem;margin-top:.5rem;}
+
+/* DEPOIMENTOS */
+.depoimentos{background:var(--dark);}
+.dep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.dep-card{background:var(--dark2);border:1px solid rgba(201,168,76,0.1);border-radius:3px;padding:1.8rem;position:relative;}
+.dep-card::before{content:'"';font-family:'Bebas Neue',sans-serif;font-size:6rem;color:rgba(201,168,76,0.07);position:absolute;top:5px;right:15px;line-height:1;}
+.dep-stars{color:var(--gold);font-size:.85rem;letter-spacing:2px;margin-bottom:.8rem;}
+.dep-text{font-size:.87rem;color:var(--gray);line-height:1.85;margin-bottom:1.3rem;font-style:italic;font-weight:300;}
+.dep-autor{display:flex;align-items:center;gap:10px;}
+.dep-av{width:40px;height:40px;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:var(--gold);flex-shrink:0;}
+.dep-name{font-size:.82rem;font-weight:700;}
+.dep-role{font-size:.72rem;color:var(--gray);}
+.add-dep{border:1px dashed rgba(201,168,76,0.25);border-radius:3px;padding:2rem;text-align:center;cursor:pointer;transition:all .3s;}
+.add-dep:hover{border-color:var(--gold);background:rgba(201,168,76,0.03);}
+.add-dep .plus{font-size:2rem;color:rgba(201,168,76,0.35);display:block;margin-bottom:.4rem;}
+.add-dep p{font-size:.8rem;color:var(--gray);}
+
+/* PARCERIAS */
+.parcerias{background:var(--black);}
+.parc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem;}
+.parc-card{background:var(--dark2);border:1px solid rgba(201,168,76,0.1);border-radius:3px;padding:1.5rem;text-align:center;transition:all .3s;cursor:pointer;}
+.parc-card:hover{border-color:rgba(201,168,76,0.4);transform:translateY(-3px);}
+.parc-ico{font-size:1.8rem;display:block;margin-bottom:.7rem;}
+.parc-name{font-size:.82rem;font-weight:700;color:var(--gold);margin-bottom:.2rem;}
+.parc-esp{font-size:.72rem;color:var(--gray);}
+.parc-add{border:1px dashed rgba(201,168,76,0.25);border-radius:3px;padding:1.5rem;text-align:center;cursor:pointer;transition:all .3s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:110px;}
+.parc-add:hover{border-color:var(--gold);background:rgba(201,168,76,0.03);}
+.parc-add span{font-size:1.5rem;color:rgba(201,168,76,0.4);}
+.parc-add p{font-size:.72rem;color:var(--gray);}
+
+/* PIX MODAL */
+.pix-box{background:var(--dark3);border:1px solid rgba(201,168,76,0.25);border-radius:3px;padding:1.5rem;text-align:center;margin-bottom:1rem;}
+.pix-key{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--gold);letter-spacing:2px;margin:.5rem 0;}
+.pix-name{font-size:.8rem;color:var(--gray);}
+.copy-btn{background:none;border:1px solid rgba(201,168,76,0.4);color:var(--gold);padding:8px 18px;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-family:'Raleway',sans-serif;border-radius:2px;transition:all .3s;margin-top:.5rem;}
+.copy-btn:hover{background:var(--gold);color:var(--black);}
+
+/* CONTATO */
+.contato{background:var(--dark);}
+.contato-inner{max-width:680px;margin:0 auto;text-align:center;}
+.contato-inner .section-title{font-size:clamp(2.5rem,6vw,5.5rem);}
+.contato-inner p{color:var(--gray);font-size:.95rem;line-height:1.85;margin-bottom:2.5rem;}
+.contato-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-wapp{background:var(--green);color:#fff;padding:15px 38px;font-size:.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:all .3s;}
+.btn-wapp:hover{background:#1ebe5a;transform:translateY(-2px);}
+.btn-ig{border:1px solid rgba(201,168,76,0.45);color:var(--gold);padding:15px 38px;font-size:.8rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:all .3s;}
+.btn-ig:hover{border-color:var(--gold);background:rgba(201,168,76,0.07);}
+.contato-info{margin-top:2rem;font-size:.82rem;color:var(--gray);}
+
+/* FOOTER */
+footer{background:var(--dark2);border-top:1px solid rgba(201,168,76,0.12);padding:3rem 5%;}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem;}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--gold);letter-spacing:3px;}
+.footer-links{display:flex;gap:2rem;flex-wrap:wrap;}
+.footer-links a{color:var(--gray);text-decoration:none;font-size:.75rem;transition:color .3s;}
+.footer-links a:hover{color:var(--gold);}
+.footer-social{display:flex;gap:.8rem;}
+.social-ico{width:36px;height:36px;border:1px solid rgba(201,168,76,0.25);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:.85rem;text-decoration:none;transition:all .3s;}
+.social-ico:hover{background:rgba(201,168,76,0.1);border-color:var(--gold);}
+.footer-copy{color:var(--gray);font-size:.72rem;text-align:center;margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.04);}
+
+/* ADMIN PANEL */
+#adminPanel{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:1000;overflow-y:auto;}
+.admin-inner{max-width:860px;margin:0 auto;padding:2rem;}
+.admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(201,168,76,0.2);}
+.admin-title{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--gold);letter-spacing:3px;}
+.admin-close{background:none;border:1px solid rgba(255,255,255,0.15);color:var(--gray);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.2rem;transition:all .3s;}
+.admin-close:hover{border-color:var(--gold);color:var(--gold);}
+.admin-tabs{display:flex;gap:0;margin-bottom:2rem;border:1px solid rgba(201,168,76,0.2);border-radius:3px;overflow:hidden;flex-wrap:wrap;}
+.admin-tab{background:none;border:none;color:var(--gray);padding:11px 20px;font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;font-family:'Raleway',sans-serif;transition:all .3s;border-right:1px solid rgba(201,168,76,0.1);}
+.admin-tab.active{background:var(--gold);color:var(--black);}
+.admin-section{display:none;}
+.admin-section.active{display:block;}
+.admin-form{display:flex;flex-direction:column;gap:1rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.admin-input,.admin-textarea,.admin-select{width:100%;background:var(--dark3);border:1px solid rgba(201,168,76,0.18);color:var(--white);padding:11px 15px;border-radius:2px;font-family:'Raleway',sans-serif;font-size:.88rem;outline:none;transition:border-color .3s;}
+.admin-input:focus,.admin-textarea:focus,.admin-select:focus{border-color:var(--gold);}
+.admin-textarea{resize:vertical;min-height:90px;}
+.admin-select option{background:var(--dark3);}
+.admin-label{font-size:.72rem;color:var(--gray);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;display:block;}
+.form-group{display:flex;flex-direction:column;}
+.btn-save{background:var(--gold);color:var(--black);border:none;padding:12px 28px;font-family:'Raleway',sans-serif;font-size:.78rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .3s;align-self:flex-start;}
+.btn-save:hover{background:var(--gold-light);}
+.admin-list{display:flex;flex-direction:column;gap:.8rem;margin-top:1.5rem;}
+.admin-item{background:var(--dark3);border:1px solid rgba(201,168,76,0.1);border-radius:2px;padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;}
+.admin-item-info{flex:1;}
+.admin-item-name{font-size:.9rem;font-weight:700;margin-bottom:2px;}
+.admin-item-sub{font-size:.75rem;color:var(--gray);}
+.btn-del{background:none;border:1px solid rgba(255,80,80,0.3);color:rgba(255,80,80,0.7);padding:6px 12px;font-size:.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-family:'Raleway',sans-serif;border-radius:2px;transition:all .3s;flex-shrink:0;}
+.btn-del:hover{background:rgba(255,80,80,0.1);border-color:rgba(255,80,80,0.7);}
+.star-row{display:flex;gap:8px;}
+.star-pick{font-size:1.5rem;cursor:pointer;color:var(--gray);transition:color .2s;}
+.star-pick.on{color:var(--gold);}
+.img-preview{width:80px;height:80px;object-fit:cover;border-radius:2px;border:1px solid rgba(201,168,76,0.2);}
+.admin-success{background:rgba(37,211,102,0.1);border:1px solid rgba(37,211,102,0.3);color:#25D366;padding:10px 16px;border-radius:2px;font-size:.8rem;font-weight:600;display:none;margin-top:1rem;}
+
+/* MODAL GERAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:2000;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:var(--dark2);border:1px solid rgba(201,168,76,0.25);border-radius:3px;padding:2.5rem;width:90%;max-width:460px;position:relative;}
+.modal-box h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gold);letter-spacing:2px;margin-bottom:1.5rem;}
+.modal-close-btn{position:absolute;top:.8rem;right:1rem;background:none;border:none;color:var(--gray);font-size:1.4rem;cursor:pointer;transition:color .3s;}
+.modal-close-btn:hover{color:var(--gold);}
+
+/* LOGIN MODAL */
+.login-box{background:var(--dark2);border:1px solid rgba(201,168,76,0.25);border-radius:3px;padding:2.5rem;width:90%;max-width:380px;}
+.login-box h3{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--gold);letter-spacing:3px;margin-bottom:.3rem;}
+.login-box p{font-size:.8rem;color:var(--gray);margin-bottom:1.5rem;}
+.login-err{color:#ff6b6b;font-size:.8rem;margin-top:.5rem;display:none;}
+.login-btn{width:100%;background:var(--gold);color:var(--black);border:none;padding:13px;font-family:'Raleway',sans-serif;font-size:.82rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .3s;margin-top:.5rem;}
+.login-btn:hover{background:var(--gold-light);}
+
+/* FADE IN */
+.fade-in{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){
+  .sobre-grid,.app-grid{grid-template-columns:1fr;gap:3rem;}
+  .planos-grid,.dep-grid{grid-template-columns:1fr;}
+  .nav-links,.nav-cta,.admin-btn{display:none;}
+  .hamburger{display:flex;}
+  .hero-stats{gap:2rem;}
+  .form-row{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  section{padding:70px 5%;}
+  .parc-grid{grid-template-columns:repeat(2,1fr);}
+  .produtos-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<div class="scroll-line" id="scrollLine"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">ANA PAULA <span>PERSONAL</span></div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#planos">Planos</a></li>
+    <li><a href="#app">App</a></li>
+    <li><a href="#loja">Loja</a></li>
+    <li><a href="#depoimentos">Resultados</a></li>
+    <li><a href="#parcerias">Parcerias</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="admin-btn" onclick="abrirLogin()">🔐 Admin</button>
+    <a href="https://wa.me/5584999986258" target="_blank" class="nav-cta">Falar Agora</a>
+    <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu">
+  <ul>
+    <li><a href="#sobre" onclick="toggleMenu()">Sobre</a></li>
+    <li><a href="#planos" onclick="toggleMenu()">Planos</a></li>
+    <li><a href="#app" onclick="toggleMenu()">App</a></li>
+    <li><a href="#loja" onclick="toggleMenu()">Loja</a></li>
+    <li><a href="#depoimentos" onclick="toggleMenu()">Resultados</a></li>
+    <li><a href="#parcerias" onclick="toggleMenu()">Parcerias</a></li>
+    <li><a href="#contato" onclick="toggleMenu()">Contato</a></li>
+    <li><a href="https://wa.me/5584999986258" target="_blank" style="color:var(--green);font-weight:700;">💬 WhatsApp</a></li>
+    <li><a href="#" onclick="toggleMenu();abrirLogin();" style="color:var(--gold);">🔐 Painel Admin</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-letters">AP</div>
+  <div class="hero-content">
+    <div class="hero-tag">Personal Trainer Certificada · Natal, RN</div>
+    <h1>TRANSFORME<br><span class="gold">SEU CORPO.</span><br><span class="outline">SUA VIDA.</span></h1>
+    <p>Treinos 100% personalizados online, híbridos e presenciais. Resultados reais com acompanhamento profissional, dedicado e presente em cada etapa da sua jornada.</p>
+    <div class="hero-btns">
+      <a href="#planos" class="btn-gold">Ver Planos</a>
+      <a href="https://wa.me/5584999986258" target="_blank" class="btn-outline">💬 WhatsApp</a>
+    </div>
+    <div class="hero-stats">
+      <div><span class="stat-num" id="c1">0+</span><span class="stat-label">Alunos Ativos</span></div>
+      <div><span class="stat-num" id="c2">0+</span><span class="stat-label">Anos de Exp.</span></div>
+      <div><span class="stat-num" id="c3">0+</span><span class="stat-label">Resultados</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="sobre-grid">
+    <div class="sobre-img-box" id="fotoBox">
+      <div class="sobre-img-overlay"></div>
+      <div class="img-placeholder-inner" id="fotoPlaceholder">
+        <span class="icon">👩‍💪</span>
+        <p style="color:var(--gray);font-size:.8rem;margin-bottom:1rem;">Adicione sua foto aqui</p>
+        <button class="add-photo-btn" onclick="document.getElementById('fotoInput').click()">+ Adicionar Foto</button>
+        <input type="file" id="fotoInput" accept="image/*" style="display:none" onchange="previewFoto(event)">
+      </div>
+      <div class="corner-tl"></div>
+      <div class="corner-br"></div>
+    </div>
+    <div class="sobre-texto">
+      <span class="section-tag">Sobre Mim</span>
+      <h2 class="section-title">ANA PAULA<br>PERSONAL</h2>
+      <div class="gold-bar"></div>
+      <p id="bioText" style="color:var(--gray);font-size:.95rem;line-height:1.9;font-weight:300;">Sou Personal Trainer apaixonada por transformar vidas através do movimento. Meu método une ciência do exercício, personalização e motivação para que cada aluno alcance seus objetivos com saúde e consistência.</p>
+      <div class="certs-list" id="certsList">
+        <div class="cert-item"><span class="cert-dot"></span><span>CREF — Conselho Regional de Educação Física</span></div>
+        <div class="cert-item"><span class="cert-dot"></span><span>Especialização em Musculação e Hipertrofia</span></div>
+        <div class="cert-item"><span class="cert-dot"></span><span>Nutrição Esportiva Aplicada</span></div>
+        <div class="cert-item"><span class="cert-dot"></span><span>Personal Trainer Online Certificada</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section class="planos" id="planos">
+  <div class="section-header fade-in">
+    <span class="section-tag">Planos de Treino</span>
+    <h2 class="section-title">ESCOLHA SEU<br>CAMINHO</h2>
+    <div class="gold-bar"></div>
+    <p class="section-sub">Treinos na plataforma MFIT com acompanhamento personalizado. Escolha o formato ideal para o seu estilo de vida.</p>
+  </div>
+  <div class="planos-grid">
+    <div class="plano-card fade-in">
+      <span class="plano-icon">💻</span>
+      <div class="plano-nome">Online</div>
+      <p class="plano-desc">Treine de qualquer lugar do mundo com treinos montados na plataforma MFIT e suporte constante.</p>
+      <ul class="plano-list">
+        <li>Treinos montados no MFIT</li>
+        <li>Planilha 100% personalizada</li>
+        <li>Suporte via WhatsApp</li>
+        <li>Avaliação física mensal</li>
+        <li>Ajuste quinzenal de treinos</li>
+      </ul>
+      <a href="https://wa.me/5584999986258?text=Olá Ana Paula! Quero saber mais sobre o Plano Online." target="_blank" class="plano-cta">Quero Este Plano</a>
+    </div>
+    <div class="plano-card best fade-in">
+      <div class="badge">Mais Procurado</div>
+      <span class="plano-icon">🔄</span>
+      <div class="plano-nome">Híbrido</div>
+      <p class="plano-desc">O melhor dos dois mundos: sessões presenciais aliadas ao acompanhamento online via MFIT.</p>
+      <ul class="plano-list">
+        <li>Treinos presenciais + online</li>
+        <li>Plataforma MFIT completa</li>
+        <li>Acompanhamento prioritário</li>
+        <li>Avaliação física periódica</li>
+        <li>Suporte ilimitado</li>
+      </ul>
+      <a href="https://wa.me/5584999986258?text=Olá Ana Paula! Quero saber mais sobre o Plano Híbrido." target="_blank" class="plano-cta">Quero Este Plano</a>
+    </div>
+    <div class="plano-card fade-in">
+      <span class="plano-icon">🏋️</span>
+      <div class="plano-nome">Presencial</div>
+      <p class="plano-desc">Treinos 100% presenciais com supervisão direta e personalização máxima de cada sessão.</p>
+      <ul class="plano-list">
+        <li>Sessões 1 a 1 exclusivas</li>
+        <li>Supervisão completa</li>
+        <li>Treinos registrados no MFIT</li>
+        <li>Avaliação funcional</li>
+        <li>Flexibilidade de horários</li>
+      </ul>
+      <a href="https://wa.me/5584999986258?text=Olá Ana Paula! Quero saber mais sobre o Plano Presencial." target="_blank" class="plano-cta">Quero Este Plano</a>
+    </div>
+  </div>
+  <p style="text-align:center;color:var(--gray);font-size:.78rem;margin-top:1.5rem;font-style:italic;">* Consulte valores e disponibilidade pelo WhatsApp.</p>
+</section>
+
+<!-- APP / MFIT -->
+<section class="app-sec" id="app">
+  <div class="app-grid">
+    <div>
+      <span class="section-tag">Plataforma & App</span>
+      <h2 class="section-title">SEUS TREINOS<br>NA PALMA<br>DA MÃO</h2>
+      <div class="gold-bar"></div>
+      <p class="section-sub">Todos os treinos montados na plataforma MFIT — a mais completa do Brasil. Além disso, baixe meu app MVP e acompanhe toda sua evolução.</p>
+      <div class="app-features">
+        <div class="app-feat"><div class="af-ico">📊</div><div class="af-txt"><h4>Treinos Personalizados</h4><p>Cada treino montado especialmente para você no MFIT com vídeos e cargas recomendadas.</p></div></div>
+        <div class="app-feat"><div class="af-ico">📈</div><div class="af-txt"><h4>Acompanhe sua Evolução</h4><p>Registro de cargas, séries e repetições. Veja seu progresso semana a semana.</p></div></div>
+        <div class="app-feat"><div class="af-ico">🎯</div><div class="af-txt"><h4>Metas e Resultados</h4><p>Defina suas metas e receba feedback direto da Ana Paula em cada conquista.</p></div></div>
+      </div>
+    </div>
+    <div class="app-cards">
+      <div class="app-card">
+        <div class="app-card-logo">MFIT</div>
+        <p>Plataforma profissional onde todos os treinos são elaborados. Acesso completo para todos os alunos.</p>
+        <a href="https://mfit.com.br" target="_blank" class="app-link-btn">Conhecer MFIT</a>
+      </div>
+      <div class="app-card">
+        <div class="app-card-logo">MVP APP</div>
+        <p>Meu aplicativo exclusivo para alunos. Acompanhamento, comunicação e conteúdo em um só lugar.</p>
+        <div class="store-btns" id="storeLinks">
+          <span id="noAppMsg" style="font-size:.78rem;color:var(--gray);font-style:italic;">Links em breve — adicione pelo painel admin.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOJA -->
+<section class="loja" id="loja">
+  <div class="section-header fade-in">
+    <span class="section-tag">Loja Exclusiva</span>
+    <h2 class="section-title">PRODUTOS<br>ANA PAULA</h2>
+    <div class="gold-bar"></div>
+    <p class="section-sub">Roupas com minha marca e suplementos selecionados para potencializar seus resultados.</p>
+  </div>
+  <div class="loja-tabs">
+    <button class="loja-tab active" onclick="filtrarLoja('todos',this)">Todos</button>
+    <button class="loja-tab" onclick="filtrarLoja('roupas',this)">👗 Roupas</button>
+    <button class="loja-tab" onclick="filtrarLoja('suplementos',this)">💊 Suplementos</button>
+  </div>
+  <div class="produtos-grid" id="produtosGrid">
+    <div class="empty-loja">
+      <div style="font-size:3rem;opacity:.3;">🛍️</div>
+      <p>Nenhum produto cadastrado ainda.<br>Acesse o painel admin para adicionar produtos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depoimentos" id="depoimentos">
+  <div class="section-header fade-in">
+    <span class="section-tag">Resultados Reais</span>
+    <h2 class="section-title">O QUE DIZEM<br>MEUS ALUNOS</h2>
+    <div class="gold-bar"></div>
+  </div>
+  <div class="dep-grid" id="depGrid">
+    <div class="dep-card fade-in">
+      <div class="dep-stars">★★★★★</div>
+      <p class="dep-text">"Em 3 meses com a Ana Paula perdi 8kg e ganhei muito mais disposição. Os treinos online pelo MFIT são incríveis, ela está sempre presente!"</p>
+      <div class="dep-autor"><div class="dep-av">MJ</div><div><div class="dep-name">Maria José</div><div class="dep-role">Plano Online · 3 meses</div></div></div>
+    </div>
+    <div class="dep-card fade-in">
+      <div class="dep-stars">★★★★★</div>
+      <p class="dep-text">"O plano híbrido foi perfeito para mim! Treino presencialmente e online. Nunca me senti tão bem e forte na vida!"</p>
+      <div class="dep-autor"><div class="dep-av">CF</div><div><div class="dep-name">Carlos Ferreira</div><div class="dep-role">Plano Híbrido · 5 meses</div></div></div>
+    </div>
+    <div class="add-dep fade-in" onclick="abrirLogin()">
+      <span class="plus">+</span>
+      <p>Adicionar depoimento<br><small style="opacity:.6;">(via painel admin)</small></p>
+    </div>
+  </div>
+</section>
+
+<!-- PARCERIAS -->
+<section class="parcerias" id="parcerias">
+  <div class="section-header fade-in">
+    <span class="section-tag">Rede de Especialistas</span>
+    <h2 class="section-title">PARCERIAS<br>ESTRATÉGICAS</h2>
+    <div class="gold-bar"></div>
+    <p class="section-sub">Um time completo de profissionais para cuidar de você de forma integral.</p>
+  </div>
+  <div class="parc-grid" id="parcGrid">
+    <div class="parc-card fade-in"><span class="parc-ico">🥗</span><div class="parc-name">Nutricionista</div><div class="parc-esp">Nutrição Esportiva</div></div>
+    <div class="parc-card fade-in"><span class="parc-ico">🧠</span><div class="parc-name">Psicólogo(a)</div><div class="parc-esp">Saúde Mental</div></div>
+    <div class="parc-card fade-in"><span class="parc-ico">🩺</span><div class="parc-name">Endocrinologista</div><div class="parc-esp">Hormônios & Metabolismo</div></div>
+    <div class="parc-card fade-in"><span class="parc-ico">🦷</span><div class="parc-name">Dentista</div><div class="parc-esp">Saúde Bucal</div></div>
+    <div class="parc-add fade-in" onclick="abrirLogin()"><span>+</span><p>Adicionar<br>Parceiro</p></div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato" id="contato">
+  <div class="contato-inner fade-in">
+    <span class="section-tag">Vamos Conversar</span>
+    <h2 class="section-title">PRONTO PARA<br>COMEÇAR?</h2>
+    <div class="gold-bar" style="margin:1rem auto;"></div>
+    <p>Entre em contato agora e dê o primeiro passo para a sua transformação. Respondo no mesmo dia!</p>
+    <div class="contato-btns">
+      <a href="https://wa.me/5584999986258?text=Olá Ana Paula! Quero saber mais sobre seus planos de treino." target="_blank" class="btn-wapp">💬 WhatsApp</a>
+      <a href="https://instagram.com/_anapaulabpersonal" target="_blank" class="btn-ig">📸 Instagram</a>
+    </div>
+    <p class="contato-info">📍 Natal, RN &nbsp;|&nbsp; 📱 (84) 9 9998-6258 &nbsp;|&nbsp; @_anapaulabpersonal</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">ANA PAULA PERSONAL</div>
+    <div class="footer-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#planos">Planos</a>
+      <a href="#loja">Loja</a>
+      <a href="#depoimentos">Resultados</a>
+      <a href="#parcerias">Parcerias</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <div class="footer-social">
+      <a href="https://instagram.com/_anapaulabpersonal" target="_blank" class="social-ico">📸</a>
+      <a href="https://wa.me/5584999986258" target="_blank" class="social-ico">💬</a>
+    </div>
+  </div>
+  <p class="footer-copy">© 2025 Ana Paula Personal Trainer · Todos os direitos reservados · Natal, RN</p>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="login-box">
+    <h3>🔐 ADMIN</h3>
+    <p>Digite a senha para acessar o painel de gerenciamento.</p>
+    <input type="password" class="admin-input" id="loginSenha" placeholder="Senha" onkeydown="if(event.key==='Enter')fazerLogin()" />
+    <p class="login-err" id="loginErr">Senha incorreta. Tente novamente.</p>
+    <button class="login-btn" onclick="fazerLogin()">Entrar</button>
+    <button onclick="fecharModal('loginModal')" style="background:none;border:none;color:var(--gray);font-size:.78rem;cursor:pointer;margin-top:1rem;width:100%;font-family:'Raleway',sans-serif;">Cancelar</button>
+  </div>
+</div>
+
+<!-- PIX MODAL -->
+<div class="modal-overlay" id="pixModal">
+  <div class="modal-box">
+    <button class="modal-close-btn" onclick="fecharModal('pixModal')">×</button>
+    <h3>💛 PAGAR VIA PIX</h3>
+    <p style="color:var(--gray);font-size:.85rem;margin-bottom:1.2rem;">Produto: <strong id="pixProdNome" style="color:var(--white);"></strong></p>
+    <div class="pix-box">
+      <p style="font-size:.72rem;color:var(--gray);letter-spacing:2px;text-transform:uppercase;">Chave PIX</p>
+      <div class="pix-key">84999986258</div>
+      <div class="pix-name">Ana Paula Bezerra da Silva Medeiros</div>
+      <button class="copy-btn" onclick="copiarPix()">📋 Copiar Chave</button>
+    </div>
+    <p style="font-size:.82rem;color:var(--gray);line-height:1.7;margin-bottom:1.2rem;">Após realizar o pagamento, envie o comprovante pelo WhatsApp para confirmar seu pedido.</p>
+    <a id="pixWppLink" href="#" target="_blank" class="btn-gold" style="display:block;text-align:center;">Enviar Comprovante no WhatsApp</a>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel">
+  <div class="admin-inner">
+    <div class="admin-header">
+      <div class="admin-title">⚙️ PAINEL ADMIN</div>
+      <button class="admin-close" onclick="fecharAdmin()">×</button>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchTab('tabSobre',this)">Sobre</button>
+      <button class="admin-tab" onclick="switchTab('tabProdutos',this)">Loja</button>
+      <button class="admin-tab" onclick="switchTab('tabDep',this)">Depoimentos</button>
+      <button class="admin-tab" onclick="switchTab('tabParc',this)">Parcerias</button>
+      <button class="admin-tab" onclick="switchTab('tabApp',this)">App Links</button>
+      <button class="admin-tab" onclick="switchTab('tabStats',this)">Estatísticas</button>
+    </div>
+
+    <!-- SOBRE -->
+    <div class="admin-section active" id="tabSobre">
+      <h4 style="color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:2px;margin-bottom:1.5rem;">EDITAR SOBRE / BIO</h4>
+      <div class="admin-form">
+        <div class="form-group">
+          <label class="admin-label">Sua Bio</label>
+          <textarea class="admin-textarea" id="adminBio" style="min-height:130px;"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="admin-label">Adicionar Certificação</label>
+          <input type="text" class="admin-input" id="adminCert" placeholder="Ex: Especialização em Funcional" />
+        </div>
+        <div>
+          <button class="btn-save" onclick="salvarSobre()">Salvar Sobre</button>
+        </div>
+        <div class="admin-success" id="sobreOk">✅ Salvo com sucesso!</div>
+      </div>
+      <div style="margin-top:2rem;">
+        <h5 style="color:var(--gray);font-size:.75rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem;">Certificações Atuais</h5>
+        <div class="admin-list" id="certsAdminList"></div>
+      </div>
+      <div style="margin-top:2rem;">
+        <label class="admin-label">Foto de Perfil</label>
+        <div style="display:flex;align-items:center;gap:1rem;margin-top:.5rem;">
+          <button class="btn-save" onclick="document.getElementById('fotoInput').click()">+ Trocar Foto</button>
+          <span id="fotoStatus" style="font-size:.78rem;color:var(--gray);"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUTOS -->
+    <div class="admin-section" id="tabProdutos">
+      <h4 style="color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:2px;margin-bottom:1.5rem;">ADICIONAR PRODUTO</h4>
+      <div class="admin-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="admin-label">Nome do Produto</label>
+            <input type="text" class="admin-input" id="pNome" placeholder="Ex: Camiseta AP Personal" />
+          </div>
+          <div class="form-group">
+            <label class="admin-label">Categoria</label>
+            <select class="admin-select" id="pCat">
+              <option value="roupas">👗 Roupas</option>
+              <option value="suplementos">💊 Suplementos</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="admin-label">Preço (R$)</label>
+            <input type="number" class="admin-input" id="pPreco" placeholder="89.90" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label class="admin-label">Emoji / Ícone do Produto</label>
+            <input type="text" class="admin-input" id="pEmoji" placeholder="Ex: 👕 ou 💊" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="admin-label">Descrição</label>
+          <input type="text" class="admin-input" id="pDesc" placeholder="Breve descrição do produto" />
+        </div>
+        <div class="form-group">
+          <label class="admin-label">Imagem do Produto (opcional)</label>
+          <input type="file" id="pImg" accept="image/*" class="admin-input" style="padding:8px;" />
+        </div>
+        <div>
+          <button class="btn-save" onclick="salvarProduto()">Adicionar Produto</button>
+        </div>
+        <div class="admin-success" id="prodOk">✅ Produto adicionado!</div>
+      </div>
+      <div style="margin-top:2rem;">
+        <h5 style="color:var(--gray);font-size:.75rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem;">Produtos Cadastrados</h5>
+        <div class="admin-list" id="prodAdminList"></div>
+      </div>
+    </div>
+
+    <!-- DEPOIMENTOS -->
+    <div class="admin-section" id="tabDep">
+      <h4 style="color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:2px;margin-bottom:1.5rem;">ADICIONAR DEPOIMENTO</h4>
+      <div class="admin-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="admin-label">Nome do Aluno</label>
+            <input type="text" class="admin-input" id="dNome" placeholder="Ex: Maria Silva" />
+          </div>
+          <div class="form-group">
+            <label class="admin-label">Plano / Tempo</label>
+            <input type="text" class="admin-input" id="dPlano" placeholder="Ex: Plano Online · 3 meses" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="admin-label">Avaliação</label>
+          <div class="star-row" id="starRow">
+            <span class="star-pick on" onclick="setStars(1)">★</span>
+            <span class="star-pick on" onclick="setStars(2)">★</span>
+            <span class="star-pick on" onclick="setStars(3)">★</span>
+            <span class="star-pick on" onclick="setStars(4)">★</span>
+            <span class="star-pick on" onclick="setStars(5)">★</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="admin-label">Depoimento</label>
+          <textarea class="admin-textarea" id="dTexto" placeholder="O que o aluno disse..."></textarea>
+        </div>
+        <div>
+          <button class="btn-save" onclick="salvarDep()">Adicionar Depoimento</button>
+        </div>
+        <div class="admin-success" id="depOk">✅ Depoimento adicionado!</div>
+      </div>
+      <div style="margin-top:2rem;">
+        <h5 style="color:var(--gray);font-size:.75rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem;">Depoimentos Cadastrados</h5>
+        <div class="admin-list" id="depAdminList"></div>
+      </div>
+    </div>
+
+    <!-- PARCERIAS -->
+    <div class="admin-section" id="tabParc">
+      <h4 style="color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:2px;margin-bottom:1.5rem;">ADICIONAR PARCERIA</h4>
+      <div class="admin-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="admin-label">Nome do Parceiro</label>
+            <input type="text" class="admin-input" id="parcNome" placeholder="Ex: Dra. Fernanda Lima" />
+          </div>
+          <div class="form-group">
+            <label class="admin-label">Especialidade</label>
+            <input type="text" class="admin-input" id="parcEsp" placeholder="Ex: Nutricionista Esportiva" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="admin-label">Emoji</label>
+            <input type="text" class="admin-input" id="parcEmoji" placeholder="Ex: 🥗" />
+          </div>
+          <div class="form-group">
+            <label class="admin-label">Link (WhatsApp, Instagram...)</label>
+            <input type="text" class="admin-input" id="parcLink" placeholder="https://..." />
+          </div>
+        </div>
+        <div>
+          <button class="btn-save" onclick="salvarParc()">Adicionar Parceiro</button>
+        </div>
+        <div class="admin-success" id="parcOk">✅ Parceiro adicionado!</div>
+      </div>
+      <div style="margin-top:2rem;">
+        <h5 style="color:var(--gray);font-size:.75rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem;">Parceiros Cadastrados</h5>
+        <div class="admin-list" id="parcAdminList"></div>
+      </div>
+    </div>
+
+    <!-- APP LINKS -->
+    <div class="admin-section" id="tabApp">
+      <h4 style="color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:2px;margin-bottom:1.5rem;">LINKS DO APP MVP</h4>
+      <div class="admin-form">
+        <div class="form-group">
+          <label class="admin-label">Link App Store (iPhone)</label>
+          <input type="url" class="admin-input" id="appIos" placeholder="https://apps.apple.com/..." />
+        </div>
+        <div class="form-group">
+          <label class="admin-label">Link Play Store (Android)</label>
+          <input type="url" class="admin-input" id="appAndroid" placeholder="https://play.google.com/..." />
+        </div>
+        <div>
+          <button class="btn-save" onclick="salvarApp()">Salvar Links</button>
+        </div>
+        <div class="admin-success" id="appOk">✅ Links salvos!</div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="admin-section" id="tabStats">
+      <h4 style="color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:2px;margin-bottom:1.5rem;">ESTATÍSTICAS DO HERO</h4>
+      <div class="admin-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="admin-label">Alunos Ativos</label>
+            <input type="number" class="admin-input" id="statAlunos" placeholder="50" />
+          </div>
+          <div class="form-group">
+            <label class="admin-label">Anos de Experiência</label>
+            <input type="number" class="admin-input" id="statAnos" placeholder="5" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="admin-label">Resultados Entregues</label>
+          <input type="number" class="admin-input" id="statResultados" placeholder="200" />
+        </div>
+        <div>
+          <button class="btn-save" onclick="salvarStats()">Salvar Estatísticas</button>
+        </div>
+        <div class="admin-success" id="statsOk">✅ Estatísticas atualizadas!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===================== STATE =====================
+const SENHA = 'ad140318';
+const WPP = '5584999986258';
+const PIX_KEY = '84999986258';
+const PIX_NAME = 'Ana Paula Bezerra da Silva Medeiros';
+
+let state = {
+  bio: 'Sou Personal Trainer apaixonada por transformar vidas através do movimento. Meu método une ciência do exercício, personalização e motivação para que cada aluno alcance seus objetivos com saúde e consistência.',
+  certs: ['CREF — Conselho Regional de Educação Física','Especialização em Musculação e Hipertrofia','Nutrição Esportiva Aplicada','Personal Trainer Online Certificada'],
+  produtos: [],
+  depoimentos: [],
+  parcerias: [],
+  appIos: '',
+  appAndroid: '',
+  stats: {alunos:50, anos:5, resultados:200},
+  lojaFiltro: 'todos'
+};
+let starsVal = 5;
+
+// ===================== SCROLL =====================
+window.addEventListener('scroll',()=>{
+  const pct = window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;
+  document.getElementById('scrollLine').style.width = pct+'%';
+});
+
+// ===================== FADE IN =====================
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+
+// ===================== COUNTERS =====================
+let cDone=false;
+const heroObs = new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting && !cDone){
+    cDone=true;
+    animCount('c1',state.stats.alunos,'+');
+    animCount('c2',state.stats.anos,'+');
+    animCount('c3',state.stats.resultados,'+');
+  }
+},{threshold:0.3});
+heroObs.observe(document.querySelector('.hero'));
+function animCount(id,target,suffix){
+  let n=0;const el=document.getElementById(id);
+  const step=Math.max(1,Math.ceil(target/60));
+  const t=setInterval(()=>{n=Math.min(n+step,target);el.textContent=n+suffix;if(n>=target)clearInterval(t);},28);
+}
+
+// ===================== MOBILE MENU =====================
+function toggleMenu(){
+  const m=document.getElementById('mobileMenu');
+  m.style.display=m.style.display==='block'?'none':'block';
+}
+
+// ===================== LOGIN =====================
+function abrirLogin(){document.getElementById('loginModal').classList.add('open');document.getElementById('loginSenha').value='';document.getElementById('loginErr').style.display='none';setTimeout(()=>document.getElementById('loginSenha').focus(),100);}
+function fazerLogin(){
+  const s=document.getElementById('loginSenha').value;
+  if(s===SENHA){fecharModal('loginModal');abrirAdmin();}
+  else{document.getElementById('loginErr').style.display='block';}
+}
+function fecharModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-overlay').forEach(o=>{
+  o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');});
+});
+
+// ===================== ADMIN =====================
+function abrirAdmin(){
+  document.getElementById('adminPanel').style.display='block';
+  document.body.style.overflow='hidden';
+  carregarAdminForms();
+}
+function fecharAdmin(){
+  document.getElementById('adminPanel').style.display='none';
+  document.body.style.overflow='';
+}
+function switchTab(id,btn){
+  document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.admin-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function mostrarOk(id){
+  const el=document.getElementById(id);
+  el.style.display='block';
+  setTimeout(()=>el.style.display='none',2500);
+}
+function carregarAdminForms(){
+  document.getElementById('adminBio').value=state.bio;
+  document.getElementById('statAlunos').value=state.stats.alunos;
+  document.getElementById('statAnos').value=state.stats.anos;
+  document.getElementById('statResultados').value=state.stats.resultados;
+  document.getElementById('appIos').value=state.appIos;
+  document.getElementById('appAndroid').value=state.appAndroid;
+  renderCertsAdmin();
+  renderProdAdmin();
+  renderDepAdmin();
+  renderParcAdmin();
+}
+
+// ===================== SOBRE =====================
+function salvarSobre(){
+  const bio=document.getElementById('adminBio').value.trim();
+  const cert=document.getElementById('adminCert').value.trim();
+  if(bio){state.bio=bio;document.getElementById('bioText').textContent=bio;}
+  if(cert){state.certs.push(cert);document.getElementById('adminCert').value='';}
+  renderCerts();renderCertsAdmin();
+  mostrarOk('sobreOk');
+}
+function renderCerts(){
+  const list=document.getElementById('certsList');
+  list.innerHTML=state.certs.map(c=>`<div class="cert-item"><span class="cert-dot"></span><span>${c}</span></div>`).join('');
+}
+function renderCertsAdmin(){
+  document.getElementById('certsAdminList').innerHTML=state.certs.map((c,i)=>
+    `<div class="admin-item"><div class="admin-item-info"><div class="admin-item-name">${c}</div></div><button class="btn-del" onclick="delCert(${i})">Remover</button></div>`
+  ).join('');
+}
+function delCert(i){state.certs.splice(i,1);renderCerts();renderCertsAdmin();}
+
+// ===================== STATS =====================
+function salvarStats(){
+  state.stats.alunos=parseInt(document.getElementById('statAlunos').value)||50;
+  state.stats.anos=parseInt(document.getElementById('statAnos').value)||5;
+  state.stats.resultados=parseInt(document.getElementById('statResultados').value)||200;
+  cDone=false;
+  animCount('c1',state.stats.alunos,'+');
+  animCount('c2',state.stats.anos,'+');
+  animCount('c3',state.stats.resultados,'+');
+  mostrarOk('statsOk');
+}
+
+// ===================== PRODUTOS =====================
+function salvarProduto(){
+  const nome=document.getElementById('pNome').value.trim();
+  const cat=document.getElementById('pCat').value;
+  const preco=parseFloat(document.getElementById('pPreco').value)||0;
+  const desc=document.getElementById('pDesc').value.trim();
+  const emoji=document.getElementById('pEmoji').value.trim()||( cat==='roupas'?'👕':'💊');
+  const imgFile=document.getElementById('pImg').files[0];
+  if(!nome){alert('Preencha o nome do produto.');return;}
+  const produto={id:Date.now(),nome,cat,preco,desc,emoji,img:null};
+  if(imgFile){
+    const r=new FileReader();
+    r.onload=e=>{produto.img=e.target.result;state.produtos.push(produto);limparFormProd();renderProdutos();renderProdAdmin();mostrarOk('prodOk');};
+    r.readAsDataURL(imgFile);
+  } else {
+    state.produtos.push(produto);limparFormProd();renderProdutos();renderProdAdmin();mostrarOk('prodOk');
+  }
+}
+function limparFormProd(){
+  ['pNome','pDesc','pPreco','pEmoji'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('pImg').value='';
+}
+function renderProdutos(){
+  const grid=document.getElementById('produtosGrid');
+  const filtro=state.lojaFiltro;
+  const lista=filtro==='todos'?state.produtos:state.produtos.filter(p=>p.cat===filtro);
+  if(lista.length===0){
+    grid.innerHTML=`<div class="empty-loja"><div style="font-size:3rem;opacity:.3;">🛍️</div><p>Nenhum produto${filtro!=='todos'?' nesta categoria':''} ainda.</p></div>`;
+    return;
+  }
+  grid.innerHTML=lista.map(p=>`
+    <div class="produto-card" data-cat="${p.cat}">
+      <div class="produto-img">
+        ${p.img?`<img src="${p.img}" alt="${p.nome}">`:''}
+        <span style="position:relative;z-index:1;font-size:${p.img?'0':'3.5'}rem;">${p.img?'':p.emoji}</span>
+        <div class="produto-tag">${p.cat==='roupas'?'👗 Roupa':'💊 Suplemento'}</div>
+      </div>
+      <div class="produto-info">
+        <div class="produto-nome">${p.nome}</div>
+        <div class="produto-desc">${p.desc||''}</div>
+        <div class="produto-preco">R$ ${p.preco.toFixed(2).replace('.',',')} <span>via PIX ou WhatsApp</span></div>
+        <div class="produto-btns">
+          <a href="https://wa.me/${WPP}?text=Olá Ana Paula! Tenho interesse no produto: ${encodeURIComponent(p.nome)} - R$ ${p.preco.toFixed(2)}" target="_blank" class="btn-wpp">💬 WhatsApp</a>
+          <button class="btn-pix" onclick="abrirPix('${p.nome.replace(/'/g,"\\'")}','${p.preco.toFixed(2)}')">PIX</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+function renderProdAdmin(){
+  document.getElementById('prodAdminList').innerHTML=state.produtos.map((p,i)=>
+    `<div class="admin-item">
+      ${p.img?`<img src="${p.img}" class="img-preview" alt="${p.nome}">`:'<span style="font-size:2rem;">'+(p.emoji||'📦')+'</span>'}
+      <div class="admin-item-info"><div class="admin-item-name">${p.nome}</div><div class="admin-item-sub">${p.cat==='roupas'?'👗 Roupa':'💊 Suplemento'} · R$ ${p.preco.toFixed(2)}</div></div>
+      <button class="btn-del" onclick="delProduto(${i})">Remover</button>
+    </div>`
+  ).join('') || '<p style="color:var(--gray);font-size:.8rem;">Nenhum produto cadastrado.</p>';
+}
+function delProduto(i){state.produtos.splice(i,1);renderProdutos();renderProdAdmin();}
+function filtrarLoja(cat,btn){
+  state.lojaFiltro=cat;
+  document.querySelectorAll('.loja-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProdutos();
+}
+
+// ===================== PIX =====================
+function abrirPix(nome,preco){
+  document.getElementById('pixProdNome').textContent=`${nome} - R$ ${preco}`;
+  document.getElementById('pixWppLink').href=`https://wa.me/${WPP}?text=Olá Ana Paula! Estou enviando o comprovante PIX do produto: ${encodeURIComponent(nome)} - R$ ${preco}`;
+  document.getElementById('pixModal').classList.add('open');
+}
+function copiarPix(){
+  navigator.clipboard.writeText(PIX_KEY).then(()=>{
+    const btn=document.querySelector('.copy-btn');
+    btn.textContent='✅ Copiado!';
+    setTimeout(()=>btn.textContent='📋 Copiar Chave',2000);
+  });
+}
+
+// ===================== DEPOIMENTOS =====================
+function setStars(n){
+  starsVal=n;
+  document.querySelectorAll('.star-pick').forEach((s,i)=>s.classList.toggle('on',i<n));
+}
+function salvarDep(){
+  const nome=document.getElementById('dNome').value.trim();
+  const plano=document.getElementById('dPlano').value.trim();
+  const texto=document.getElementById('dTexto').value.trim();
+  if(!nome||!texto){alert('Preencha nome e depoimento.');return;}
+  state.depoimentos.push({nome,plano,texto,stars:starsVal});
+  ['dNome','dPlano','dTexto'].forEach(id=>document.getElementById(id).value='');
+  setStars(5);
+  renderDeps();renderDepAdmin();mostrarOk('depOk');
+}
+function renderDeps(){
+  const grid=document.getElementById('depGrid');
+  const addBtn=grid.querySelector('.add-dep');
+  const cards=grid.querySelectorAll('.dep-card');
+  cards.forEach(c=>c.remove());
+  state.depoimentos.forEach(d=>{
+    const initials=d.nome.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+    const stars='★'.repeat(d.stars)+'☆'.repeat(5-d.stars);
+    const card=document.createElement('div');
+    card.className='dep-card';
+    card.innerHTML=`<div class="dep-stars">${stars}</div><p class="dep-text">"${d.texto}"</p><div class="dep-autor"><div class="dep-av">${initials}</div><div><div class="dep-name">${d.nome}</div><div class="dep-role">${d.plano}</div></div></div>`;
+    grid.insertBefore(card,addBtn);
+  });
+}
+function renderDepAdmin(){
+  document.getElementById('depAdminList').innerHTML=state.depoimentos.map((d,i)=>
+    `<div class="admin-item"><div class="admin-item-info"><div class="admin-item-name">${d.nome}</div><div class="admin-item-sub">${'★'.repeat(d.stars)} · ${d.plano}</div></div><button class="btn-del" onclick="delDep(${i})">Remover</button></div>`
+  ).join('') || '<p style="color:var(--gray);font-size:.8rem;">Nenhum depoimento cadastrado.</p>';
+}
+function delDep(i){state.depoimentos.splice(i,1);renderDeps();renderDepAdmin();}
+
+// ===================== PARCERIAS =====================
+function salvarParc(){
+  const nome=document.getElementById('parcNome').value.trim();
+  const esp=document.getElementById('parcEsp').value.trim();
+  const emoji=document.getElementById('parcEmoji').value.trim()||'🤝';
+  const link=document.getElementById('parcLink').value.trim();
+  if(!nome){alert('Preencha o nome.');return;}
+  state.parcerias.push({nome,esp,emoji,link});
+  ['parcNome','parcEsp','parcEmoji','parcLink'].forEach(id=>document.getElementById(id).value='');
+  renderParcs();renderParcAdmin();mostrarOk('parcOk');
+}
+function renderParcs(){
+  const grid=document.getElementById('parcGrid');
+  const addBtn=grid.querySelector('.parc-add');
+  grid.querySelectorAll('.parc-card.new').forEach(c=>c.remove());
+  state.parcerias.forEach(p=>{
+    const card=document.createElement('div');
+    card.className='parc-card new fade-in';
+    if(p.link)card.onclick=()=>window.open(p.link,'_blank');
+    card.innerHTML=`<span class="parc-ico">${p.emoji}</span><div class="parc-name">${p.nome}</div><div class="parc-esp">${p.esp}</div>`;
+    grid.insertBefore(card,addBtn);
+  });
+}
+function renderParcAdmin(){
+  document.getElementById('parcAdminList').innerHTML=state.parcerias.map((p,i)=>
+    `<div class="admin-item"><div class="admin-item-info"><div class="admin-item-name">${p.emoji} ${p.nome}</div><div class="admin-item-sub">${p.esp}</div></div><button class="btn-del" onclick="delParc(${i})">Remover</button></div>`
+  ).join('') || '<p style="color:var(--gray);font-size:.8rem;">Nenhuma parceria adicionada.</p>';
+}
+function delParc(i){state.parcerias.splice(i,1);renderParcs();renderParcAdmin();}
+
+// ===================== APP =====================
+function salvarApp(){
+  state.appIos=document.getElementById('appIos').value.trim();
+  state.appAndroid=document.getElementById('appAndroid').value.trim();
+  const storeDiv=document.getElementById('storeLinks');
+  storeDiv.innerHTML='';
+  if(state.appIos){
+    const a=document.createElement('a');a.href=state.appIos;a.target='_blank';a.className='store-btn';a.innerHTML='🍎 App Store';storeDiv.appendChild(a);
+  }
+  if(state.appAndroid){
+    const a=document.createElement('a');a.href=state.appAndroid;a.target='_blank';a.className='store-btn';a.innerHTML='🤖 Play Store';storeDiv.appendChild(a);
+  }
+  if(!state.appIos&&!state.appAndroid)storeDiv.innerHTML='<span id="noAppMsg" style="font-size:.78rem;color:var(--gray);font-style:italic;">Links em breve.</span>';
+  mostrarOk('appOk');
+}
+
+// ===================== FOTO =====================
+function previewFoto(event){
+  const file=event.target.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const box=document.getElementById('fotoBox');
+    const ph=document.getElementById('fotoPlaceholder');
+    if(ph)ph.style.display='none';
+    let img=box.querySelector('img.profile-pic');
+    if(!img){img=document.createElement('img');img.className='profile-pic';img.style.cssText='width:100%;height:100%;object-fit:cover;position:absolute;inset:0;border-radius:3px;';box.appendChild(img);}
+    img.src=e.target.result;
+    const statusEl=document.getElementById('fotoStatus');
+    if(statusEl)statusEl.textContent='✅ Foto atualizada!';
+  };
+  r.readAsDataURL(file);
+}
+
+// ===================== INIT =====================
+renderProdutos();
+</script>
+</body>
+</html>
